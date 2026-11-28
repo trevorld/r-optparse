@@ -189,6 +189,10 @@ get_Rscript_filename <- function() {
 	}
 	if (!is.na(prog) && .Platform$OS.type == "windows") {
 		prog <- gsub("\\\\", "\\\\\\\\", prog)
+		# enclose in quotes if name contains spaces
+		if (isTRUE(grepl(" ", prog))) {
+		  prog <- paste0('"', prog, '"')
+		}
 	}
 	prog
 }

@@ -276,6 +276,10 @@ OptionParser <- function(
 	# Match behavior of usage string in Python optparse package
 	usage <- sub("^usage: ", "Usage: ", usage)
 	usage <- ifelse(grepl("^Usage: ", usage), usage, sub("^", "Usage: ", usage))
+	# on Windows one can't make R scripts executable, so must always use Rscript
+	if (.Platform$OS.type == "windows") {
+	  usage <- sub("^Usage: ", "Usage: Rscript ", usage)
+	}
 	if (add_help_option) {
 		option_list[[length(option_list) + 1]] <-
 			make_option(
