@@ -1,7 +1,7 @@
 #' Command line option parser
 #'
 #' Goal is to create an R package of a command line parser inspired by Python's
-#' \dQuote{optparse} library.
+#' `optparse` library.
 #'
 #' `optparse` is primarily intended to be used with `Rscript`.
 #' It facilitates writing `#!` shebang scripts that accept short and long flags/options.
@@ -25,9 +25,9 @@
 #'
 #' The documentation for Python's optparse library, which this package is based
 #' on, is Copyright 1990-2009, Python Software Foundation.
-#' @seealso \code{\link[getopt]{getopt}}
-#' @references Python's \code{optparse} library, which this package is based on,
-#' is described here: \url{https://docs.python.org/3/library/optparse.html}
+#' @seealso [getopt::getopt()]
+#' @references Python's `optparse` library, which this package is based on,
+#' is described here: <https://docs.python.org/3/library/optparse.html>
 #' @keywords package
 #' @examples
 #' example_file <- system.file("exec", "example.R", package = "optparse")

@@ -7,7 +7,7 @@
 \title{Command line option parser}
 \description{
 Goal is to create an R package of a command line parser inspired by Python's
-\dQuote{optparse} library.
+\code{optparse} library.
 }
 \details{
 \code{optparse} is primarily intended to be used with \code{Rscript}.
@@ -38,7 +38,7 @@ Python's \code{optparse} library, which this package is based on,
 is described here: \url{https://docs.python.org/3/library/optparse.html}
 }
 \seealso{
-\code{\link[getopt]{getopt}}
+\code{\link[getopt:getopt]{getopt::getopt()}}
 }
 \author{
 Trevor L. Davis.
