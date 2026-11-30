@@ -27,14 +27,19 @@ rscript_filename <- function(quote = NA, type = c("sh", "csh", "cmd", "cmd2")) {
 	if (!is.na(args_idx)) {
 		args <- args[seq_len(args_idx - 1L)]
 	}
-	prog <- sub("--file=", "", grep("^--file=", args, value = TRUE)[1L])
+	prog <- sub(
+		"^--file=",
+		"",
+		grep("^--file=", args, value = TRUE, useBytes = TRUE)[1L],
+		useBytes = TRUE
+	)
 	if (is.na(prog)) {
 		prog <- littler_script_path()
 	}
 	if (is.na(prog) || isFALSE(quote)) {
 		prog
 	} else if (isTRUE(quote)) {
-		shQuote(prog, type = type)
+		shquote_bytes(prog, type = type)
 	} else {
 		shell_quote(prog, type = type)
 	}
