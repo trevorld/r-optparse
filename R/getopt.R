@@ -195,8 +195,6 @@ get_Rscript_filename <- function() {
 
 command_args <- function() commandArgs()
 
-is_interactive <- function() interactive()
-
 littler_script_path <- function() Sys.getenv("LITTLER_SCRIPT_PATH", unset = NA_character_)
 
 is_negative_number <- function(x) {
@@ -271,17 +269,4 @@ get_rowmatch <- function(spec, long = NULL, short = NULL) {
 		}
 	}
 	rowmatch
-}
-
-na_omit <- function(x) {
-	Filter(Negate(is.na), x)
-}
-
-sort_list <- function(unsorted_list) {
-	for (ii in seq(along = unsorted_list)) {
-		if (is.list(unsorted_list[[ii]])) {
-			unsorted_list[[ii]] <- sort_list(unsorted_list[[ii]])
-		}
-	}
-	unsorted_list[sort(names(unsorted_list))]
 }
