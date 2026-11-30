@@ -1,49 +1,49 @@
 test_that("rscript_filename() ignores --file= after --args", {
 	local_mocked_bindings(
-		command_args = \() c("Rscript", "--file=script.R", "--args", "--file=fake.R")
+		command_args = function() c("Rscript", "--file=script.R", "--args", "--file=fake.R")
 	)
 	expect_equal(rscript_filename(), "script.R")
 })
 
 test_that("rscript_filename() works with no --args", {
 	local_mocked_bindings(
-		command_args = \() c("Rscript", "--file=script.R")
+		command_args = function() c("Rscript", "--file=script.R")
 	)
 	expect_equal(rscript_filename(), "script.R")
 })
 
 test_that("rscript_filename() keeps backslashes as is", {
 	local_mocked_bindings(
-		command_args = \() c("Rscript", "--file=C:\\dir\\script.R")
+		command_args = function() c("Rscript", "--file=C:\\dir\\script.R")
 	)
 	expect_equal(rscript_filename(quote = FALSE), "C:\\dir\\script.R")
 })
 
 test_that("rscript_filename() quotes according to `quote` and `type`", {
 	local_mocked_bindings(
-		command_args = \() c("Rscript", "--file=my script.R")
+		command_args = function() c("Rscript", "--file=my script.R")
 	)
 	expect_equal(rscript_filename(type = "sh"), "'my script.R'")
 	expect_equal(rscript_filename(quote = TRUE, type = "cmd"), "\"my script.R\"")
 	expect_equal(rscript_filename(quote = FALSE), "my script.R")
 
 	local_mocked_bindings(
-		command_args = \() c("Rscript", "--file=script.R")
+		command_args = function() c("Rscript", "--file=script.R")
 	)
 	expect_equal(rscript_filename(), "script.R")
 	expect_equal(rscript_filename(quote = TRUE, type = "sh"), "'script.R'")
 	expect_snapshot(rscript_filename(quote = "yes"), error = TRUE)
 
 	local_mocked_bindings(
-		command_args = \() c("Rscript", "--file=it's caf\xe9.R")
+		command_args = function() c("Rscript", "--file=it's caf\xe9.R")
 	)
 	expect_equal(rscript_filename(quote = TRUE, type = "sh"), "\"it's caf\xe9.R\"")
 })
 
 test_that("rscript_filename() default type depends on the shell", {
 	local_mocked_bindings(
-		command_args = \() c("Rscript", "--file=my script.R"),
-		default_shell_type = \() "cmd"
+		command_args = function() c("Rscript", "--file=my script.R"),
+		default_shell_type = function() "cmd"
 	)
 	expect_equal(rscript_filename(), "\"my script.R\"")
 	expect_equal(rscript_filename(quote = TRUE), "\"my script.R\"")
@@ -51,7 +51,7 @@ test_that("rscript_filename() default type depends on the shell", {
 
 test_that("rscript_filename() returns NA when no --file=", {
 	local_mocked_bindings(
-		command_args = \() character(0)
+		command_args = function() character(0)
 	)
 	expect_equal(rscript_filename(), NA_character_)
 	expect_equal(rscript_filename(quote = TRUE), NA_character_)
@@ -59,15 +59,15 @@ test_that("rscript_filename() returns NA when no --file=", {
 
 test_that("rscript_filename() returns NA when no --file= before --args", {
 	local_mocked_bindings(
-		command_args = \() c("R", "--args", "--file=boo.r")
+		command_args = function() c("R", "--args", "--file=boo.r")
 	)
 	expect_equal(rscript_filename(), NA_character_)
 })
 
 test_that("rscript_filename() returns LITTLER_SCRIPT_PATH when set", {
 	local_mocked_bindings(
-		command_args = \() character(0),
-		littler_script_path = \() "script.r"
+		command_args = function() character(0),
+		littler_script_path = function() "script.r"
 	)
 	expect_equal(rscript_filename(), "script.r")
 })
@@ -107,9 +107,9 @@ test_that("shell_quote() follows the safe characters of cmd types", {
 
 test_that("shell_quote() default type depends on the shell", {
 	x <- "my script.R"
-	local_mocked_bindings(default_shell_type = \() "cmd")
+	local_mocked_bindings(default_shell_type = function() "cmd")
 	expect_equal(shell_quote(x), shQuote(x, type = "cmd"))
-	local_mocked_bindings(default_shell_type = \() "sh")
+	local_mocked_bindings(default_shell_type = function() "sh")
 	expect_equal(shell_quote(x), shQuote(x, type = "sh"))
 })
 
@@ -118,7 +118,7 @@ test_that("default_shell_type() detects Unix-like shells on Windows", {
 	expect_equal(default_shell_type("windows", "", ""), "cmd")
 	expect_equal(default_shell_type("windows", "MINGW64", ""), "sh")
 	expect_equal(default_shell_type("windows", "", "/bin/bash"), "sh")
-	local_mocked_bindings(os_type = \() "windows")
+	local_mocked_bindings(os_type = function() "windows")
 	expect_equal(default_shell_type(msystem = "", shell = ""), "cmd")
 })
 
