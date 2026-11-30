@@ -822,11 +822,11 @@ parse_args_helper <- function(
 	positional_arguments <- pal$positional_arguments
 
 	operand <- if (include_any_args) "strict" else "after--only"
-	opt <- getopt_options(object, args, operand)
+	opt <- parse_raw_options(object, args, operand)
 
 	arguments_positional <- character(0)
 	if (include_any_args && length(args)) {
-		oa <- getoperand(opt)
+		oa <- get_positional(opt)
 		if (!is.null(oa)) arguments_positional <- oa
 	}
 
@@ -878,12 +878,12 @@ parse_args_helper <- function(
 }
 
 
-getopt_options <- function(object, args, operand = "after--only") {
-	# Convert our option specification into ``getopt`` format
+parse_raw_options <- function(object, args, operand = "after--only") {
+	# Convert our option specification into a spec matrix for `parse_spec()`
 	n_options <- length(object@options)
 	spec <- matrix(NA, nrow = n_options, ncol = 6)
 	for (ii in seq_along(object@options)) {
-		spec[ii, ] <- convert_to_getopt(object@options[[ii]])
+		spec[ii, ] <- option_to_spec(object@options[[ii]])
 	}
 
 	# Pre-seed result with defaults; last default wins for shared dest (matching Python's optparse)
@@ -901,9 +901,9 @@ getopt_options <- function(object, args, operand = "after--only") {
 	}
 
 	if (length(args)) {
-		opt <- getopt(
+		opt <- parse_spec(
 			spec = spec,
-			opt = args,
+			args = args,
 			operand = operand,
 			defaults = defaults,
 			constants = constants
@@ -976,8 +976,8 @@ parse_args2 <- function(
 	)
 }
 
-# Converts our representation of options to format getopt can understand
-convert_to_getopt <- function(object) {
+# Converts an `OptionParserOption` into a row of the spec matrix for `parse_spec()`
+option_to_spec <- function(object) {
 	short_flag <- sub("^-", "", object@short_flag)
 	long_flag <- sub("^--", "", object@long_flag)
 	action <- if (
