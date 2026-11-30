@@ -565,6 +565,9 @@ test_that("OptionParser() quotes and stores `prog`", {
 	expect_output(print_help(parser), "Usage: my script.R [options]", fixed = TRUE)
 
 	expect_equal(OptionParser(prog = character(0))@prog, NA_character_)
+	parser <- OptionParser(prog = NA)
+	expect_equal(parser@prog, NA_character_)
+	expect_output(print_help(parser), "Usage: %prog [options]", fixed = TRUE)
 	local_mocked_bindings(
 		command_args = function() character(0),
 		littler_script_path = function() NA_character_
@@ -572,10 +575,12 @@ test_that("OptionParser() quotes and stores `prog`", {
 	expect_equal(OptionParser()@prog, NA_character_)
 })
 
-test_that("OptionParser() errors on a `prog` longer than one string", {
+test_that("OptionParser() errors on an invalid `prog`", {
 	expect_snapshot(OptionParser(prog = c("a", "b")), error = TRUE)
+	expect_snapshot(OptionParser(prog = 5), error = TRUE)
 	parser <- OptionParser(prog = "tool")
 	parser@prog <- c("a", "b")
+	local_mocked_bindings(is_interactive = function() FALSE)
 	expect_snapshot(parse_args(parser, character(0)), error = TRUE)
 })
 
