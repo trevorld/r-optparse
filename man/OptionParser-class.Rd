@@ -29,6 +29,10 @@ the options statement}
 \item{\code{formatter}}{A function that \code{\link[=print_help]{print_help()}} will use to print out after
 the options statement.  Default is \code{\link[=IndentedHelpFormatter]{IndentedHelpFormatter()}}.  This
 package also provides the builtin formatter \code{\link[=TitledHelpFormatter]{TitledHelpFormatter()}}.}
+
+\item{\code{prog}}{The program name substituted for \verb{\\\%prog} (see \code{\link[=OptionParser]{OptionParser()}})
+and used in the error messages printed by \code{\link[=parse_args]{parse_args()}}
+or \code{NA_character_} if unknown.}
 }}
 
 \seealso{

@@ -44,6 +44,9 @@
 #' @slot formatter  A function that [print_help()] will use to print out after
 #'     the options statement.  Default is [IndentedHelpFormatter()].  This
 #'     package also provides the builtin formatter [TitledHelpFormatter()].
+#' @slot prog The program name substituted for `\%prog` (see [OptionParser()])
+#'     and used in the error messages printed by [parse_args()]
+#'     or `NA_character_` if unknown.
 #' @seealso [OptionParserOption]
 #' @import methods
 #' @exportClass OptionParser
@@ -54,8 +57,10 @@ setClass(
 		options = "list",
 		description = "character",
 		epilogue = "character",
-		formatter = "function"
-	)
+		formatter = "function",
+		prog = "character"
+	),
+	prototype(prog = NA_character_)
 )
 
 setValidity("OptionParser", function(object) {
@@ -269,7 +274,10 @@ OptionParser <- function(
 	if (is.null(prog)) {
 		prog <- rscript_filename()
 	}
-	if (length(prog) && !is.na(prog)) {
+	if (!length(prog)) {
+		prog <- NA_character_
+	}
+	if (!is.na(prog)) {
 		usage <- gsub("%prog", prog, usage, fixed = TRUE)
 		description <- gsub("%prog", prog, description, fixed = TRUE)
 		epilogue <- gsub("%prog", prog, epilogue, fixed = TRUE)
@@ -294,7 +302,8 @@ OptionParser <- function(
 		options = option_list,
 		description = description,
 		epilogue = epilogue,
-		formatter = formatter
+		formatter = formatter,
+		prog = prog
 	))
 }
 
@@ -728,6 +737,11 @@ parse_args <- function(
 	)
 }
 
+print_parse_error <- function(object, message, file = stderr()) {
+	prefix <- if (is.na(object@prog)) "error: " else paste0(object@prog, ": error: ")
+	cat(object@usage, paste0("\n", prefix, message), sep = "\n", file = file)
+}
+
 quieter_error_handler <- function(e) {
 	quit('no', status = 1, runLast = FALSE)
 }
@@ -780,8 +794,7 @@ pa_stop <- function(object, e) {
 		stop(cnd)
 	} else {
 		signalCondition(cnd)
-		msg <- paste0("\n", rscript_filename(quote = FALSE), ": error: ", e$message)
-		cat(object@usage, msg, sep = "\n", file = stderr())
+		print_parse_error(object, e$message)
 		opt <- options(
 			error = getOption("error", quieter_error_handler),
 			show.error.messages = FALSE
@@ -798,6 +811,10 @@ parse_args_helper <- function(
 	positional_arguments = FALSE,
 	convert_hyphens_to_underscores = FALSE
 ) {
+	if (!.hasSlot(object, "prog")) {
+		# parsers created (and saved) by {optparse} < 1.9.0
+		object@prog <- NA_character_
+	}
 	validObject(object)
 
 	pal <- should_include_any_args(positional_arguments)

@@ -144,6 +144,24 @@
       Error:
       ! "file.txt" is not a valid option
 
+# non-interactive parse errors use `prog`
+
+    Code
+      print_parse_error(parser, "oops", file = stdout())
+    Output
+      Usage: tool [options]
+      
+      tool: error: oops
+
+---
+
+    Code
+      print_parse_error(parser, "oops", file = stdout())
+    Output
+      Usage: tool [options]
+      
+      error: oops
+
 # Use h option for non-help
 
     Code

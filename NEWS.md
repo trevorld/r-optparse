@@ -12,6 +12,7 @@ Bug fixes and minor improvements
 
 * `OptionParser()` no longer doubles the backslashes in the script file name on Windows when substituting `%prog` in the usage message. The script file name in the error messages printed by `parse_args()` is fixed as well (#65).
 * `OptionParser()` now quotes the automatically detected script file name if needed (using `shell_quote()`) before substituting it for `%prog` in the usage message. A user supplied `prog` is left as is. Thanks Zivan Karaman (@zivankaraman) for suggestion (#62).
+* `OptionParser()` now stores the program name in a new `prog` slot of the `OptionParser` class. The error messages `parse_args()` prints in non-interactive sessions now use it, so they match the usage message (including a user supplied `prog`) and no longer begin with `NA: error:` when there is no script file name.
 
 optparse 1.8.2
 ==============

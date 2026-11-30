@@ -571,6 +571,31 @@ test_that("unsafe script file names are quoted in usage", {
 	expect_output(print_help(parser), "Usage: my script.R [options]", fixed = TRUE)
 })
 
+test_that("OptionParser() stores `prog`", {
+	local_mocked_bindings(
+		command_args = \() c("Rscript", "--file=my script.R"),
+		default_shell_type = \() "sh"
+	)
+	expect_equal(OptionParser()@prog, "'my script.R'")
+	expect_equal(OptionParser(prog = "tool")@prog, "tool")
+	expect_equal(OptionParser(prog = character(0))@prog, NA_character_)
+	local_mocked_bindings(command_args = \() character(0), littler_script_path = \() NA_character_)
+	expect_equal(OptionParser()@prog, NA_character_)
+})
+
+test_that("non-interactive parse errors use `prog`", {
+	parser <- OptionParser(prog = "tool")
+	expect_snapshot(print_parse_error(parser, "oops", file = stdout()))
+	parser <- OptionParser(usage = "Usage: tool [options]", prog = character(0))
+	expect_snapshot(print_parse_error(parser, "oops", file = stdout()))
+})
+
+test_that("parse_args() accepts parsers without a `prog` slot", {
+	parser <- OptionParser(prog = "tool")
+	attr(parser, "prog") <- NULL
+	expect_equal(parse_args(parser, character(0)), list(help = FALSE))
+})
+
 # Bug found by Benjamin Tyner
 test_that("Can set zero length default options", {
 	option_list_neg <- list(make_option(
