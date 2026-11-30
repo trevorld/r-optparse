@@ -10,34 +10,28 @@ Goal is to create an R package of a command line parser inspired by Python's
 \dQuote{optparse} library.
 }
 \details{
-\code{optparse} is primarily intended to be used with
-\dQuote{Rscript}. It facilitates writing \dQuote{#!} shebang scripts that
-accept short and long flags/options. It can also be used from directly, but
-is probably less useful in this context.
+\code{optparse} is primarily intended to be used with \code{Rscript}.
+It facilitates writing \verb{#!} shebang scripts that accept short and long flags/options.
+It can also be used from directly, but is probably less useful in this context.
 
 See package vignette for a more detailed example.
 
-Notes on naming convention in package: 1. An option is one of the shell-split
-input strings. 2. A flag is a type of option. a flag can be defined as having
-no argument (defined below), a required argument, or an optional argument. 3.
-An argument is a type of option, and is the value associated with a flag. 4.
-A long flag is a type of flag, and begins with the string \dQuote{--}. If the
-long flag has an associated argument, it may be delimited from the long flag
-by either a trailing =, or may be the subsequent option. 5. A short flag is a
-type of flag, and begins with the string \dQuote{-}. If a short flag has an
-associated argument, it is the subsequent option. short flags may be bundled
-together, sharing a single leading \dQuote{"-"}, but only the final short
-flag is able to have a corresponding argument. \%\%\%
+Notes on naming convention in package:
+\enumerate{
+\item An option is one of the shell-split input strings.
+\item A flag is a type of option. A flag can be defined as having no argument (defined below), a required argument, or an optional argument.
+\item An argument is a type of option, and is the value associated with a flag.
+\item A long flag is a type of flag, and begins with the string \verb{--}. If the long flag has an associated argument, it may be delimited from the long flag by either a trailing =, or may be the subsequent option.
+\item A short flag is a type of flag, and begins with the string \code{-}. If a short flag has an associated argument, it is the subsequent option. Short flags may be bundled together, sharing a single leading \code{-}, but only the final short flag is able to have a corresponding argument.
+}
 }
 \examples{
-
-   example_file <- system.file("exec", "example.R", package = "optparse")
-   example_file_2 <- system.file("exec", "display_file.R", package = "optparse")
-   \dontrun{
-       readLines(example_file)
-       readLines(example_file_2)
-   }
-
+example_file <- system.file("exec", "example.R", package = "optparse")
+example_file_2 <- system.file("exec", "display_file.R", package = "optparse")
+\dontrun{
+    readLines(example_file)
+    readLines(example_file_2)
+}
 }
 \references{
 Python's \code{optparse} library, which this package is based on,
