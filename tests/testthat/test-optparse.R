@@ -559,6 +559,18 @@ test_that("description and epilogue work as expected", {
 	expect_output(print_help(parser), "epilog test unit_test.r unit_test.r")
 })
 
+test_that("unsafe script file names are quoted in usage", {
+	local_mocked_bindings(
+		command_args = function() c("Rscript", "--file=R&D.R"),
+		default_shell_type = function() "sh"
+	)
+	parser <- OptionParser()
+	expect_output(print_help(parser), "Usage: 'R&D.R' [options]", fixed = TRUE)
+
+	parser <- OptionParser(prog = "my script.R")
+	expect_output(print_help(parser), "Usage: my script.R [options]", fixed = TRUE)
+})
+
 # Bug found by Benjamin Tyner
 test_that("Can set zero length default options", {
 	option_list_neg <- list(make_option(

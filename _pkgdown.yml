@@ -4,3 +4,24 @@ development:
     mode: auto
 template:
   bootstrap: 5
+reference:
+- title: Option parser
+  contents:
+  - OptionParser
+  - make_option
+  - parse_args
+  - print_help
+- title: Help formatters
+  contents:
+  - IndentedHelpFormatter
+- title: Helper functions
+  contents:
+  - rscript_filename
+  - shell_quote
+- title: S4 classes
+  contents:
+  - OptionParser-class
+  - OptionParserOption-class
+- title: Package overview
+  contents:
+  - optparse-package

@@ -240,7 +240,8 @@ check_long <- function(long_flag) {
 #'     added to the `OptionParser` instance.
 #' @param prog Program name to be substituted for `\%prog` in the usage
 #'     message (including description and epilogue if present),
-#'     the default is to use the actual Rscript file name if called by an
+#'     the default is to use [rscript_filename()] i.e. the actual Rscript
+#'     file name (quoted by [shell_quote()] if needed) if called by an
 #'     Rscript file and otherwise keep `\%prog`.
 #' @param description  Additional text for [print_help()] to print out between
 #'     usage statement and options statement
@@ -266,7 +267,7 @@ OptionParser <- function(
 	formatter = IndentedHelpFormatter
 ) {
 	if (is.null(prog)) {
-		prog <- get_Rscript_filename()
+		prog <- rscript_filename()
 	}
 	if (length(prog) && !is.na(prog)) {
 		usage <- gsub("%prog", prog, usage, fixed = TRUE)
@@ -779,7 +780,7 @@ pa_stop <- function(object, e) {
 		stop(cnd)
 	} else {
 		signalCondition(cnd)
-		msg <- paste0("\n", get_Rscript_filename(), ": error: ", e$message)
+		msg <- paste0("\n", rscript_filename(quote = FALSE), ": error: ", e$message)
 		cat(object@usage, msg, sep = "\n", file = stderr())
 		opt <- options(
 			error = getOption("error", quieter_error_handler),

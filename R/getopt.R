@@ -25,7 +25,7 @@ COL_DEST <- 6L
 getopt <- function(
 	spec = NULL,
 	opt = NULL,
-	command = get_Rscript_filename(),
+	command = rscript_filename(quote = FALSE),
 	operand = "after--only",
 	defaults = list(),
 	constants = list()
@@ -176,26 +176,6 @@ getoperand <- function(x) {
 	stopifnot(inherits(x, "getopt"))
 	attr(x, "operand")
 }
-
-get_Rscript_filename <- function() {
-	args <- command_args()
-	args_idx <- match("--args", args)
-	if (!is.na(args_idx)) {
-		args <- args[seq_len(args_idx - 1L)]
-	}
-	prog <- sub("--file=", "", grep("^--file=", args, value = TRUE)[1L])
-	if (is.na(prog)) {
-		prog <- littler_script_path()
-	}
-	if (!is.na(prog) && .Platform$OS.type == "windows") {
-		prog <- gsub("\\\\", "\\\\\\\\", prog)
-	}
-	prog
-}
-
-command_args <- function() commandArgs()
-
-littler_script_path <- function() Sys.getenv("LITTLER_SCRIPT_PATH", unset = NA_character_)
 
 is_negative_number <- function(x) {
 	regexpr("^-[0-9]*\\.?[0-9]+([eE][-+]?[0-9]+)?$", x) > 0L

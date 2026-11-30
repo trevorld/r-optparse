@@ -30,7 +30,8 @@ added to the \code{OptionParser} instance.}
 
 \item{prog}{Program name to be substituted for \verb{\\\%prog} in the usage
 message (including description and epilogue if present),
-the default is to use the actual Rscript file name if called by an
+the default is to use \code{\link[=rscript_filename]{rscript_filename()}} i.e. the actual Rscript
+file name (quoted by \code{\link[=shell_quote]{shell_quote()}} if needed) if called by an
 Rscript file and otherwise keep \verb{\\\%prog}.}
 
 \item{description}{Additional text for \code{\link[=print_help]{print_help()}} to print out between
