@@ -26,7 +26,7 @@
       [1] FALSE
       
       $count
-      [1] "foo"
+      [1] NA
       
 
 ---
@@ -42,6 +42,21 @@
       
       $mean
       [1] NA
+      
+
+---
+
+    Code
+      parse_args(parser, c("--n", "1", "--n", "foo", "--n", "2"))
+    Condition
+      Warning:
+      integer expected, got "foo"
+    Output
+      $help
+      [1] FALSE
+      
+      $n
+      [1]  1 NA  2
       
 
 # abbreviated long flag matching two options raises ambiguous error
