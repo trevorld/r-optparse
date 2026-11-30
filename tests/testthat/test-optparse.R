@@ -569,6 +569,13 @@ test_that("OptionParser() quotes and stores `prog`", {
 	expect_equal(OptionParser()@prog, NA_character_)
 })
 
+test_that("OptionParser() errors on a `prog` longer than one string", {
+	expect_snapshot(OptionParser(prog = c("a", "b")), error = TRUE)
+	parser <- OptionParser(prog = "tool")
+	parser@prog <- c("a", "b")
+	expect_snapshot(parse_args(parser, character(0)), error = TRUE)
+})
+
 test_that("non-interactive parse errors use `prog`", {
 	parser <- OptionParser(prog = "tool")
 	expect_snapshot(print_parse_error(parser, "oops", file = stdout()))
