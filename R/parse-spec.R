@@ -153,22 +153,12 @@ parse_spec <- function(
 		if (is.character(result[[dest_name]])) {
 			mode <- spec[j, COL_MODE]
 			val <- result[[dest_name]]
-			tryCatch(
-				storage.mode(result[[dest_name]]) <- mode,
-				warning = function(w) {
-					warning(paste(mode, "expected, got", dQuote(val)), call. = FALSE)
-				}
-			)
-			if (any(is.na(result[[dest_name]]) & !is.na(val))) {
+			# R's coercion warnings (if any) are replaced by our own below
+			suppressWarnings(storage.mode(result[[dest_name]]) <- mode)
+			failed <- is.na(result[[dest_name]]) & !is.na(val)
+			if (any(failed)) {
 				warning(
-					paste(
-						mode,
-						"expected, got",
-						paste(
-							dQuote(val[is.na(result[[dest_name]]) & !is.na(val)]),
-							collapse = ", "
-						)
-					),
+					paste(mode, "expected, got", paste(dQuote(val[failed]), collapse = ", ")),
 					call. = FALSE
 				)
 			}

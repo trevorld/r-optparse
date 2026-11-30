@@ -25,10 +25,11 @@ test_that("type coercion warns when value cannot be converted to expected type",
 	parser <- OptionParser()
 	parser <- add_option(parser, "--count", type = "integer")
 	parser <- add_option(parser, "--mean", type = "double")
-	# "foo" triggers the warning inside storage.mode() itself (line 150)
+	parser <- add_option(parser, "--n", type = "integer", action = "append")
+	# "foo" makes R warn while coercing whereas "" silently becomes NA
 	expect_snapshot(parse_args(parser, c("--count", "foo")))
-	# "" converts silently to NA_real_ without warning, triggering the post-coercion NA check (lines 154-157)
 	expect_snapshot(parse_args(parser, c("--mean", "")))
+	expect_snapshot(parse_args(parser, c("--n", "1", "--n", "foo", "--n", "2")))
 })
 
 test_that("abbreviated long flag matching two options raises ambiguous error", {
