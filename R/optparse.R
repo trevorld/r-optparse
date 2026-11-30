@@ -277,7 +277,7 @@ OptionParser <- function(
 	if (is.null(prog)) {
 		prog <- rscript_filename()
 	}
-	if (!length(prog)) {
+	if (!length(prog) || identical(prog, NA)) {
 		prog <- NA_character_
 	}
 	if (isTRUE(!is.na(prog))) {
@@ -732,6 +732,8 @@ parse_args <- function(
 		# parsers created (and saved) by {optparse} < 1.9.0
 		object@prog <- rscript_filename()
 	}
+	# outside `tryCatch()` so invalid parsers error clearly instead of via `pa_stop()`
+	validObject(object)
 	tryCatch(
 		parse_args_helper(
 			object,
@@ -818,8 +820,6 @@ parse_args_helper <- function(
 	positional_arguments = FALSE,
 	convert_hyphens_to_underscores = FALSE
 ) {
-	validObject(object)
-
 	pal <- should_include_any_args(positional_arguments)
 	include_any_args <- pal$include_any_args
 	positional_arguments <- pal$positional_arguments
