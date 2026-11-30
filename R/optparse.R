@@ -881,7 +881,7 @@ parse_args_helper <- function(
 parse_raw_options <- function(object, args, operand = "after--only") {
 	# Convert our option specification into a spec matrix for `parse_spec()`
 	n_options <- length(object@options)
-	spec <- matrix(NA, nrow = n_options, ncol = 6)
+	spec <- matrix(NA, nrow = n_options, ncol = 5)
 	for (ii in seq_along(object@options)) {
 		spec[ii, ] <- option_to_spec(object@options[[ii]])
 	}
@@ -990,7 +990,7 @@ option_to_spec <- function(object) {
 		"store_true"
 	}
 	type <- ifelse(object@type == "NULL", "logical", object@type)
-	return(c(long_flag, short_flag, action, type, object@help, object@dest))
+	return(c(long_flag, short_flag, action, type, object@dest))
 }
 option_needs_argument <- function(option) {
 	option_needs_argument_helper(option@action, option@type)
