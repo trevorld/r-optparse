@@ -260,7 +260,7 @@ check_long <- function(long_flag) {
 #'
 #' @seealso [parse_args()] [make_option()] [add_option()]
 #' @references Python's `optparse` library, which inspired this package,
-#'    is described here: \url{https://docs.python.org/3/library/optparse.html}
+#'    is described here: <https://docs.python.org/3/library/optparse.html>
 #' @export
 OptionParser <- function(
 	usage = "usage: %prog [options]",
@@ -356,7 +356,7 @@ option_conflict_error_stop <- function(msg, call = sys.call(-1)) {
 #'
 #' @seealso [parse_args()] [OptionParser()]
 #' @references Python's `optparse` library, which inspires this package,
-#'     is described here: \url{https://docs.python.org/3/library/optparse.html}
+#'     is described here: <https://docs.python.org/3/library/optparse.html>
 #' @examples
 #'
 #'    make_option("--longflag")
@@ -534,7 +534,7 @@ add_option <- function(
 #'
 #' @seealso [parse_args()] [OptionParser()]
 #' @references Python's `optparse` library, which inspired this package,
-#'     is described here: \url{https://docs.python.org/3/library/optparse.html}
+#'     is described here: <https://docs.python.org/3/library/optparse.html>
 #' @export
 print_help <- function(object) {
 	object@formatter(object)
@@ -653,7 +653,7 @@ as_string <- function(default) {
 #' @param print_help_and_exit Whether [parse_args()] should call
 #'     [print_help()] to print out a usage message and exit the program.  Default
 #'     is `TRUE`.
-#' @param positional_arguments Number of \emph{positional} arguments.  A numeric
+#' @param positional_arguments Number of *positional* arguments.  A numeric
 #'     denoting the exact number of supported arguments, or a numeric vector of
 #'     length two denoting the minimum and maximum number of arguments
 #'     (`Inf` for no limit).  The value `TRUE` is equivalent to
@@ -682,7 +682,7 @@ as_string <- function(default) {
 #'
 #' @seealso [OptionParser()] [print_help()]
 #' @references Python's `optparse` library, which inspired this package,
-#'      is described here: \url{https://docs.python.org/3/library/optparse.html}
+#'      is described here: <https://docs.python.org/3/library/optparse.html>
 #' @encoding latin1
 #' @examples
 #' # example from vignette
