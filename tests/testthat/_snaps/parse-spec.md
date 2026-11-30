@@ -19,7 +19,7 @@
     Code
       parse_args(parser, c("--count", "foo"))
     Condition
-      Warning in `value[[3L]]()`:
+      Warning:
       integer expected, got "foo"
     Output
       $help
@@ -34,7 +34,7 @@
     Code
       parse_args(parser, c("--mean", ""))
     Condition
-      Warning in `getopt()`:
+      Warning:
       double expected, got ""
     Output
       $help

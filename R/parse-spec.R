@@ -22,33 +22,32 @@ COL_DESCRIPTION <- 5L
 COL_DEST <- 6L
 
 # Fork of `getopt::getopt()` adapted for {optparse}
-getopt <- function(
+parse_spec <- function(
 	spec = NULL,
-	opt = NULL,
-	command = rscript_filename(quote = FALSE),
+	args = NULL,
 	operand = "after--only",
 	defaults = list(),
 	constants = list()
 ) {
 	operand <- match.arg(operand, c("after--only", "strict"))
 
-	dashdash <- match("--", opt, nomatch = NA_integer_)
+	dashdash <- match("--", args, nomatch = NA_integer_)
 	if (!is.na(dashdash)) {
-		dashdash_operands <- opt[seq_len(length(opt) - dashdash) + dashdash]
-		opt <- opt[seq_len(dashdash - 1L)]
+		dashdash_operands <- args[seq_len(length(args) - dashdash) + dashdash]
+		args <- args[seq_len(dashdash - 1L)]
 	} else {
 		dashdash_operands <- NULL
 	}
 	inline_operands <- NULL
 
-	opt <- normalize_opt(opt, spec)
+	args <- normalize_opt(args, spec)
 
 	result <- defaults
 
 	i <- 1L
 
-	while (i <= length(opt)) {
-		optstring <- opt[i]
+	while (i <= length(args)) {
+		optstring <- args[i]
 
 		if (is_long_flag(optstring)) {
 			optstring <- substring(optstring, 3)
@@ -121,8 +120,8 @@ getopt <- function(
 			next
 		} else {
 			# append or store: peek ahead for argument
-			if (length(opt) > i) {
-				peek_optstring <- opt[i + 1L]
+			if (length(args) > i) {
+				peek_optstring <- args[i + 1L]
 
 				if (
 					!is_long_flag(peek_optstring) &&
@@ -138,7 +137,7 @@ getopt <- function(
 				}
 			}
 			if (action %in% c("store", "append")) {
-				flag_kind <- ifelse(is_long_flag(opt[i]), "long", "short")
+				flag_kind <- ifelse(is_long_flag(args[i]), "long", "short")
 				bad_option_error_stop(paste0(
 					flag_kind,
 					' flag "',
@@ -157,23 +156,29 @@ getopt <- function(
 			tryCatch(
 				storage.mode(result[[dest_name]]) <- mode,
 				warning = function(w) {
-					warning(paste(mode, "expected, got", dQuote(val)))
+					warning(paste(mode, "expected, got", dQuote(val)), call. = FALSE)
 				}
 			)
 			if (any(is.na(result[[dest_name]]) & !is.na(val))) {
-				warning(paste(
-					mode,
-					"expected, got",
-					paste(dQuote(val[is.na(result[[dest_name]]) & !is.na(val)]), collapse = ", ")
-				))
+				warning(
+					paste(
+						mode,
+						"expected, got",
+						paste(
+							dQuote(val[is.na(result[[dest_name]]) & !is.na(val)]),
+							collapse = ", "
+						)
+					),
+					call. = FALSE
+				)
 			}
 		}
 	}
-	structure(result, class = "getopt", operand = c(inline_operands, dashdash_operands))
+	structure(result, class = "optparse_parsed", operand = c(inline_operands, dashdash_operands))
 }
 
-getoperand <- function(x) {
-	stopifnot(inherits(x, "getopt"))
+get_positional <- function(x) {
+	stopifnot(inherits(x, "optparse_parsed"))
 	attr(x, "operand")
 }
 
