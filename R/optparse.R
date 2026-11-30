@@ -725,6 +725,10 @@ parse_args <- function(
 	positional_arguments = FALSE,
 	convert_hyphens_to_underscores = FALSE
 ) {
+	if (!.hasSlot(object, "prog")) {
+		# parsers created (and saved) by {optparse} < 1.9.0
+		object@prog <- rscript_filename()
+	}
 	tryCatch(
 		parse_args_helper(
 			object,
@@ -811,10 +815,6 @@ parse_args_helper <- function(
 	positional_arguments = FALSE,
 	convert_hyphens_to_underscores = FALSE
 ) {
-	if (!.hasSlot(object, "prog")) {
-		# parsers created (and saved) by {optparse} < 1.9.0
-		object@prog <- NA_character_
-	}
 	validObject(object)
 
 	pal <- should_include_any_args(positional_arguments)

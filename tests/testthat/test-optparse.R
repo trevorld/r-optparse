@@ -399,14 +399,6 @@ test_that("test bug of multiple '=' signs", {
 
 # Bug found by Jim Nikelski
 test_that("test bug when multiple short flag options '-abc' with positional_arguments = TRUE", {
-	sort_list <- function(unsorted_list) {
-		for (ii in seq_along(unsorted_list)) {
-			if (is.list(unsorted_list[[ii]])) {
-				unsorted_list[[ii]] <- sort_list(unsorted_list[[ii]])
-			}
-		}
-		unsorted_list[sort(names(unsorted_list))]
-	}
 	expect_equal(
 		sort_list(parse_args(parser_ol, args = c("-qc", "10"), positional_arguments = TRUE)),
 		sort_list(list(
@@ -559,25 +551,19 @@ test_that("description and epilogue work as expected", {
 	expect_output(print_help(parser), "epilog test unit_test.r unit_test.r")
 })
 
-test_that("unsafe script file names are quoted in usage", {
+test_that("OptionParser() quotes and stores `prog`", {
 	local_mocked_bindings(
-		command_args = function() c("Rscript", "--file=R&D.R"),
-		default_shell_type = function() "sh"
+		command_args = \() c("Rscript", "--file=R&D.R"),
+		default_shell_type = \() "sh"
 	)
 	parser <- OptionParser()
+	expect_equal(parser@prog, "'R&D.R'")
 	expect_output(print_help(parser), "Usage: 'R&D.R' [options]", fixed = TRUE)
 
 	parser <- OptionParser(prog = "my script.R")
+	expect_equal(parser@prog, "my script.R")
 	expect_output(print_help(parser), "Usage: my script.R [options]", fixed = TRUE)
-})
 
-test_that("OptionParser() stores `prog`", {
-	local_mocked_bindings(
-		command_args = \() c("Rscript", "--file=my script.R"),
-		default_shell_type = \() "sh"
-	)
-	expect_equal(OptionParser()@prog, "'my script.R'")
-	expect_equal(OptionParser(prog = "tool")@prog, "tool")
 	expect_equal(OptionParser(prog = character(0))@prog, NA_character_)
 	local_mocked_bindings(command_args = \() character(0), littler_script_path = \() NA_character_)
 	expect_equal(OptionParser()@prog, NA_character_)
