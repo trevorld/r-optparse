@@ -88,6 +88,9 @@ setValidity("OptionParser", function(object) {
 		}
 		option_conflict_error_stop(msg)
 	}
+	if (length(object@prog) != 1L) {
+		return("`prog` must be a single string (or `NA_character_`)")
+	}
 	TRUE
 })
 
@@ -277,7 +280,7 @@ OptionParser <- function(
 	if (!length(prog)) {
 		prog <- NA_character_
 	}
-	if (!is.na(prog)) {
+	if (isTRUE(!is.na(prog))) {
 		usage <- gsub("%prog", prog, usage, fixed = TRUE)
 		description <- gsub("%prog", prog, description, fixed = TRUE)
 		epilogue <- gsub("%prog", prog, epilogue, fixed = TRUE)

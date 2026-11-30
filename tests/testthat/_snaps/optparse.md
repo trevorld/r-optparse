@@ -144,6 +144,22 @@
       Error:
       ! "file.txt" is not a valid option
 
+# OptionParser() errors on a `prog` longer than one string
+
+    Code
+      OptionParser(prog = c("a", "b"))
+    Condition
+      Error in `validObject()`:
+      ! invalid class "OptionParser" object: `prog` must be a single string (or `NA_character_`)
+
+---
+
+    Code
+      parse_args(parser, character(0))
+    Condition
+      Error:
+      ! invalid class "OptionParser" object: `prog` must be a single string (or `NA_character_`)
+
 # non-interactive parse errors use `prog`
 
     Code
