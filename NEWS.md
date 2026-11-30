@@ -1,3 +1,18 @@
+optparse 1.9.0 (development)
+============================
+
+New features
+------------
+
+* `rscript_filename()` is a new function that returns the file name of the calling script. Its `quote` argument controls whether the file name is always quoted with `shQuote()`, only quoted if needed with `shell_quote()` (the default), or never quoted (#64).
+* `shell_quote()` is a new function that quotes strings with `shQuote()` but only if they contain spaces or other characters that may need quoting when passed to a shell. Its default `type` is `"cmd"` on Windows unless run from Git Bash, MSYS2, or Cygwin (detected via the `MSYSTEM` and `SHELL` environment variables) and `"sh"` otherwise.
+
+Bug fixes and minor improvements
+--------------------------------
+
+* `OptionParser()` no longer doubles the backslashes in the script file name on Windows when substituting `%prog` in the usage message. The script file name in the error messages printed by `parse_args()` is fixed as well (#65).
+* `OptionParser()` now quotes the automatically detected script file name if needed (using `shell_quote()`) before substituting it for `%prog` in the usage message. A user supplied `prog` is left as is. Thanks Zivan Karaman (@zivankaraman) for suggestion (#62).
+
 optparse 1.8.2
 ==============
 
