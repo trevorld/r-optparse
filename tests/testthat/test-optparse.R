@@ -624,19 +624,25 @@ test_that("Can parse empty string", {
 	)
 })
 
-# nolint start
-# # Bug found by Rich FitzJohn
-# oo <- options()
-# on.exit(options(oo))
-# options(warnPartialMatchArgs = TRUE)
-# test_that("Avoid partial matching of arguments", {
-#     expect_that(seq(along = 1:10), gives_warning("partial argument match"))
-#     expect_that(seq_along(1:10), not(gives_warning()))
-#     expect_that(parse_args(args = c("-h", "foo"), parser, positional_arguments = TRUE, print_help_and_exit = FALSE),
-#                 not(gives_warning()))
-#     expect_that(print_help(OptionParser()), not(gives_warning()))
-# })
-# nolint end
+# Bug found by Rich FitzJohn
+test_that("Avoid partial matching of arguments", {
+	skip_if_not_installed("withr")
+	withr::local_options(
+		warnPartialMatchArgs = TRUE,
+		warnPartialMatchDollar = TRUE,
+		warnPartialMatchAttr = TRUE
+	)
+	parser <- OptionParser(
+		option_list = list(make_option(c("-v", "--verbose"), action = "store_true"))
+	)
+	expect_no_warning(parse_args(
+		parser,
+		args = c("-h", "foo"),
+		positional_arguments = TRUE,
+		print_help_and_exit = FALSE
+	))
+	expect_no_warning(capture.output(print_help(parser)))
+})
 
 # Use h flag for non-help (Reported by Jeff Bruce)
 test_that("Use h option for non-help", {
