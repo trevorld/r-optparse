@@ -30,7 +30,8 @@ Suggests:
     knitr (>= 1.15.19),
     rmarkdown,
     stringr,
-    testthat
+    testthat,
+    withr
 Config/testthat/edition: 3
 VignetteBuilder: knitr, rmarkdown
 Roxygen: list(markdown = TRUE)
