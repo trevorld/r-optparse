@@ -1,5 +1,5 @@
-optparse 1.9.0 (development)
-============================
+optparse 1.9.1
+==============
 
 New features
 ------------
